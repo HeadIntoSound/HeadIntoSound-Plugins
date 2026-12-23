@@ -8,6 +8,9 @@ same undo history as the plug-in's window.
 |---|---|
 | Spectral Mender (from 1.1.0) | Everything: spectrogram, search, repairs by hand, measure, render, undo, parameters |
 | Notewright | Everything, through its own server (`nwagent`, see the Notewright agent guide) |
+| Quell (resonance suppressor) | Status with what it cut (deepest and average cut, the frequencies it cut most, a hint), parameters, presets, a look at the editor, offline processing |
+| intocomp (compressor) | Status with gain reduction on the loud parts, average and maximum, the controls of the current model and a hint, parameters, presets, a look at the editor, offline processing |
+| Sibil (de-esser) | Status with what it caught (sibilants, reduction, where the Ss sit, a hint for the next move), parameters, presets, a look at the editor, offline processing |
 | Chime 30, Crystal 120, Ferv 65, Lowdown (amps); Monkeystorm, Chorus One, Eras Delay, Heavenverb (pedals); Ultralimit (from the versions released 2026-12-22) | Status with input and output levels, parameters, presets, a look at the editor, and offline processing of audio files |
 
 ## Setup
@@ -72,6 +75,40 @@ They have no commands of their own beyond these; the work is in choosing values 
 
 Change a little at a time and let the user listen. Parameter changes go through the DAW's automation like a hand on
 the knob would; a plug-in's own undo does not cover them.
+
+## intocomp (compressor)
+intocomp evens out loud and quiet moments. You cannot hear it: `status` tells you what it did since the last `status`.
+
+1. Level first: the user plays the loudest part, then `status` -> `gain_reduction.peak_after_input_trim_dbfs`. Set `input` so it is near -10.
+2. `presets {"plugin": "intocomp", "load": "Vocal Gentle Leveling"}`; `preset_use` says what each is for. Presets never change `input`.
+3. The vocal plays again. `status` -> `gain_reduction.on_loud_parts_db` is the number to judge by: 2 to 7 dB is usual, 7 to 12 is strong (rap, dense mixes). `average_db` is lower because it counts the quiet moments too.
+4. One move at a time, only with the controls `model.controls` lists. More compression: `opto_reduction` or `hyb_reduction` up, `fet_input` up (and `fet_output` down by about as much), `tube_threshold` down.
+5. Match the level with `output` before the user compares: louder always seems better.
+
+Try settings offline first: `process {"product": "intocomp", "preset": "Vocal Smooth Lead", "file": "C:/vocal.wav", "set": {"input": 6}}`. The reply has the same numbers under `plugin_report`, and loudness before and after.
+In `process` and `params`, lists take the option's name or its number from 0: `"fet_ratio": "8:1"` or `1`.
+
+## Sibil (de-esser)
+Sibil turns down the sharp "s", "sh", "t" and "ch" sounds of a vocal. You cannot hear them: `status` tells you what it did since the last `status`.
+
+1. `presets {"plugin": "sibil", "load": "Male Vocal"}` (or Female Vocal, Rap / Spoken, Default...).
+2. The user plays the vocal. `status` -> `deessing`: `sibilants_caught`, `per_minute`, `reducing_percent_of_the_time`, `max_reduction_db`, `average_reduction_db_while_reducing`, `loudest_s_reading_db`, `sibilance_centre_hz` and a `hint`.
+3. Follow the hint, one small move at a time: `params {"plugin": "sibil", "set": {"threshold": -14}}` (lower catches more), `range` for depth, `freq`/`top` to move the S range to `sibilance_centre_hz`.
+4. Read `status` again after the vocal played, then tell the user what you changed and ask them to listen for a lisp (too much) or sharp Ss (too little).
+
+Usual results: 2 to 8 dB off the Ss, working under 15 % of the time. Reducing far more often means it is catching cymbals, breath or bright vowels.
+Try settings offline first: `process {"product": "Sibil", "preset": "Female Vocal", "file": "C:/vocal.wav", "set": {"threshold": -14}}`.
+
+## Quell (resonance suppressor)
+Quell turns down harsh, ringing frequencies (nasal honk, boxy mids, piercing 2-5 kHz, whistling air) only at the moments they stick out of the sound around them, then lets them back. It goes after the de-esser in a vocal chain.
+
+1. `presets {"plugin": "quell", "load": "Vocal Smooth"}` (or Vocal Harshness, Vocal Boxy Mids, Vocal Air Tamer, Gentle Polish...).
+2. The user plays the vocal. `status` -> `suppression`: `deepest_cut_db`, `average_cut_db_all_frequencies`, `cutting_over_3db_percent_of_the_time`, `most_reduced` (frequency and average cut) and a `hint`.
+3. One small move at a time: `depth` for how much (5 is moderate, 10 firm), `selectivity` for how far a peak must stick out before it is cut (higher = only the worst), `low`/`high` to keep it to one region, `sharpness` for narrow (high) or broad (low) cuts.
+4. Read `status` again, tell the user what you changed, and suggest they compare with `listen` = Delta (only what is removed: it should sound like thin, harsh rings, not like the voice).
+
+Usual results: 0.3 to 1.5 dB on average over all frequencies, deepest cuts 4 to 12 dB. Much more makes a voice dull. A strong cut that sits at one frequency all the time is a fixed resonance: a static EQ cut may sound better there.
+Try settings offline first: `process {"product": "Quell", "preset": "Vocal Smooth", "file": "C:/vocal.wav", "set": {"depth": 4}}`.
 
 ## Good to know
 

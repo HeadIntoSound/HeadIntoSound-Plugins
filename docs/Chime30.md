@@ -32,7 +32,7 @@ Chime 30 is a VST3 amp plug-in modelled on a **classic British class-A 30 W amp*
 | **Treble Boost** | Vintage germanium-style treble booster in front of the amp (Brian May / Rory Gallagher). **Boost** sets its gain. |
 | **Tremolo** | Vintage-style amplitude tremolo (Speed, Depth). |
 | **Reverb** | Spring reverb (Tone, Level). |
-| **Cabinet** | 2x12 Blue (alnico speakers, the amp's classic sound), 2x12 Ceramic, 2x12 Room (darker), Off (DI, for your own cab sim), or **User IR** (*Load IR...* picks a .wav; the path is saved with the Live set). |
+| **Cabinet** | 2x12 Blue (alnico speakers, the amp's classic sound), 2x12 Ceramic, 2x12 Room (darker), Off (DI, for your own cab sim), or **User IR** (*Load IR...* picks a .wav; the path is saved with the Live set). An IR is matched to the level of the built-in cabinets. In projects saved before version 1.3 it keeps its old, quieter level until you load it again. |
 | **Gate** | Noise gate on the input. Fully left = Off. |
 | **Output** | Final level trim (−24…+12 dB). |
 | **Limiter** | On by default. A transparent look-ahead limiter after the Output knob keeps peaks at or below −1 dBFS, so the output never clips. It adds about 1.5 ms of latency. Turn it off when you want the lowest latency (for example while tracking); the plug-in then reports the shorter latency to Live. Switching it causes a 10 ms dip. Presets don't change it. |
@@ -44,7 +44,7 @@ Double-click any knob to reset it. Presets (top bar): Default, Clean Chime, Edge
 - **Tube behaviour:** 12AX7 curves (Koren model) with grid-current blocking, cathode bias drift and Miller roll-off.
 - **Power amp:** EL84 bias shift, rectifier sag and the speaker-impedance interaction.
 - **Component values:** taken from the circuit, e.g. the 470 pF / 500k Brilliant volume network and the 56 pF / 22 nF / 1M tone stack.
-- **Oversampling:** the nonlinear core runs at 4x (≥176 kHz) to keep aliasing out (measured below −75 dB).
+- **Oversampling:** the nonlinear core runs at 8x (at least 352 kHz; 4x and 2x at higher project rates), and the clipping stages have extra anti-aliasing. Aliasing only comes near audible levels with every knob at 10 and very bright input.
 
 ## Known limits / next steps
 - The model has been tuned on synthetic guitar DIs only. Next step: real single-coil guitar DI takes (drop WAVs in the factory's `tests/audio/real/`), then retune the gain staging and the cab EQ.

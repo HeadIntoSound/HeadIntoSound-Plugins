@@ -12,5 +12,8 @@
 | Heavenverb | [guide](Heavenverb.md) | [changelog](Heavenverb-CHANGELOG.md) |
 | Ultralimit | [guide](Ultralimit.md) | [changelog](Ultralimit-CHANGELOG.md) |
 | Spectral Mender | [guide](SpectralMender.md) | [changelog](SpectralMender-CHANGELOG.md) |
+| intocomp | [guide](Intocomp.md) | [changelog](Intocomp-CHANGELOG.md) |
+| Sibil | [guide](Sibil.md) | [changelog](Sibil-CHANGELOG.md) |
+| Quell | [guide](Quell.md) | [changelog](Quell-CHANGELOG.md) |
 | Notewright (preview) | [guide](Notewright.md) | [changelog](Notewright-CHANGELOG.md) |
 | AI tools | [agents](AGENT_GUIDE.md), [Notewright for agents](NOTEWRIGHT_AGENT_GUIDE.md) | [changelog](AI-Tools-CHANGELOG.md) |

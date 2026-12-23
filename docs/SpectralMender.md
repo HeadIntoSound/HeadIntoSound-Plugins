@@ -46,10 +46,11 @@ With Lasso and Brush, **Shift + drag** adds a shape and **Alt + drag** subtracts
 | **Noise bursts** | Short noisy bursts (mic pops, scratches); pulled down above ~2 kHz. |
 | **Dropouts** | Digital dropouts, where the audio freezes for a few samples. |
 | **Hum** | Steady hum and whine tones of the whole take. |
+| **Guitar pops** | The thump of a pickup switch, a bad cable or a bumped pickup. The low thump is taken away and the notes under it stay. Turn it off for drums and percussion. |
 | **Widen** | Repairs a little more around each click, when a tail is left. |
 | **Clear auto** | Removes every automatic repair; selection repairs stay. |
 
-Presets in the **⋯** menu: Speech / podcast, Guitar / instruments (no mouth-click or burst detection on picking), Vinyl / heavy clicks, Gentle.
+Presets in the **⋯** menu: Speech / podcast, Guitar / instruments (guitar pops on, no mouth-click or burst detection on picking), Vinyl / heavy clicks, Gentle.
 
 ## SELECTION
 | Mode | Key | Use it for |

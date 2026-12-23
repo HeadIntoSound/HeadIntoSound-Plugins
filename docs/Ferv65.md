@@ -4,9 +4,9 @@ Ferv 65 is a mono VST3 amp plug-in modelled on a **4×6L6 1960s American 2x12 co
 
 | Profile | Models | Character |
 |---|---|---|
-| **'65 Classic** | The mid-1960s circuit (also the 1967–68 version) | 85 W, the reference sound: glassy, scooped, huge headroom, tight bass when it breaks up |
-| **'73 Master Volume** | 1972–76 100 W master-volume model | Less preamp headroom, looser and bassier when pushed. **Master** and **Pull Boost** work |
-| **'78 135 W** | 1977–82 135 W ultralinear | The loudest and stiffest: very late breakup, harder clipping. Master and Pull Boost work |
+| **'65 Classic** | The mid-1960s circuit (also the 1967–68 version) | 85 W, the reference sound: glassy, scooped, lots of headroom. Pushed hard, it sags the most and clips round |
+| **'73 Master Volume** | 1972–76 100 W master-volume model | Less preamp headroom, looser and bassier when pushed, with the most even harmonics. **Master** and **Pull Boost** work |
+| **'78 135 W** | 1977–82 135 W ultralinear | The loudest and stiffest: very late breakup, little sag, harder clipping. Master and Pull Boost work |
 
 ![editor ('65)](img/ferv65/ferv65_65.png)
 ![editor ('73)](img/ferv65/ferv65_73.png)
@@ -38,7 +38,7 @@ Ferv 65 is a mono VST3 amp plug-in modelled on a **4×6L6 1960s American 2x12 co
 | **Pull Boost** ('73 and '78) | About +10 dB into the last preamp stage, dark and thick. |
 | **Speaker** | **Auto** (Bite 12 on the '65, Vintage 12 on the '73 and '78), Bite 12, Vintage 12, Bright 12, Off (DI), or **User IR** (*Load IR...*). Vintage 12 is fitted to a real 1971 combo cab. Bite 12 and Bright 12 start from that same cab body and are voiced from published speaker curves (Bite 12: a bit more upper-mid bite; Bright 12: a heavy-duty speaker, brighter with tighter bass). |
 | **Gate / Output** | Input noise gate (fully left = Off) and final level trim. |
-| **Auto Level** | On by default. Keeps the loudness roughly steady as Volume and Master go up, so they work as drive controls. It only turns down, never up. It lands within about ±1 dB of the clean level depending on what you play; with **Both** it turns down 1–2 dB too much. Turn it off for the real amp's level changes. Presets don't change it. |
+| **Auto Level** | On by default. Keeps the loudness roughly steady as Volume and Master go up, so they work as drive controls. It only turns down, never up. It lands within about ±1 dB of the clean level depending on what you play (tight, loud riffs on a driven '65 up to 2.5 dB lower, because the amp sags); with **Both** it turns down 1–2 dB too much. Turn it off for the real amp's level changes. Presets don't change it. |
 | **Limiter** | On by default. A look-ahead limiter after Output keeps peaks at or below −1 dBFS. It adds about 1.5 ms; turn it off for the lowest latency while tracking. Presets don't change it. |
 
 Double-click any knob to reset it. Switching profiles fades out and back in, so it never clicks.

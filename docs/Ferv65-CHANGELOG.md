@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+
+### Changed
+- **The amp feels more like a tube amp when you push it, and the three profiles differ more.** Clean playing stays practically the same; driven sounds in saved projects change.
+  - **Even harmonics stay when it is driven.** The two halves of the power stage are no longer perfectly equal, as in a real amp. With the output stage driven hard, the 2nd harmonic used to nearly vanish on the '73 and '78; now it grows with the drive.
+  - **Power supply sag you can feel.** Hard chords pull the supply down and it recovers in about 0.1 to 0.2 seconds. The preamp and phase inverter follow it. Before, the supply recovered in a few milliseconds.
+  - **'65 Classic** sags most and clips roundest, **'73 Master Volume** has the most even harmonics, **'78 135 W** stays stiff and clips hard.
+- Breakup starts a little earlier and more gradually, by up to one number on Volume.
+- Auto Level was measured again for the new sound.
+- Parameters and presets are the same.
+
 ## 1.1.0 (2026-12-22)
 
 ### Added

@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 1.3.0 (2026-12-22)
+
+- **Guitar pops: a new detector in Find & fix.** It finds the pop of a pickup switch, a bad cable or a bumped pickup: an
+  edge followed by a low thump under the notes. The repair estimates the thump and takes it away, and rebuilds only the
+  few milliseconds of the edge, so the notes that ring through the pop stay. It is on in the **Guitar / instruments**
+  preset and in a new instance. Turn it off for drums and percussion, where a hit can look like a pop.
+- Measured with synthetic pops added to five guitar DIs: 57 of 65 found, their error about 13 dB lower on average. In the
+  untouched DIs it reports one event in 75 seconds, a low thump between two notes. Pops from real gear are not measured
+  yet.
+- A pop that lands together with a picked note can be missed, and a long thump that rings into the next note is only
+  partly removed.
+- The other detectors and their repairs are the same. Saved projects load as before.
+
 ## 1.2.0 (22 Dec 2026)
 
 - **Find & fix repairs short clicks completely.** A click caught by both **Clicks** and **Mouth clicks** was repaired above

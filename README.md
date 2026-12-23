@@ -1,6 +1,6 @@
 # HeadIntoSound Plug-ins
 
-Free audio plug-ins for Windows: guitar and bass amps, pedals, a mastering limiter and two editing tools.
+Free audio plug-ins for Windows: guitar and bass amps, pedals, a vocal chain (compressor, de-esser, resonance suppressor), a mastering limiter and two editing tools.
 Each one is a VST3 plug-in plus a standalone app. This repository holds the releases and the user guides; the source is not public.
 
 **Download:** [Releases](../../releases). Each plug-in has its own release; pick the newest of each.
@@ -9,18 +9,21 @@ Each one is a VST3 plug-in plus a standalone app. This repository holds the rele
 
 | Plug-in | What it is | Version |
 |---|---|---|
-| **Chime 30** | Class-A 30 W guitar amplifier: Normal and Top Boost channels, tremolo, reverb, cabinets, IR loader | 1.2.0 |
+| **Chime 30** | Class-A 30 W guitar amplifier: Normal and Top Boost channels, tremolo, reverb, cabinets, IR loader | 1.3.0 |
 | **Crystal 120** | Clean stereo guitar amplifier with chorus and vibrato, two channels, distortion, reverb | 1.2.0 |
-| **Ferv 65** | Dual-channel vibrato reverb guitar amplifier with three profiles ('65, '73, '78) | 1.1.0 |
+| **Ferv 65** | Dual-channel vibrato reverb guitar amplifier with three profiles ('65, '73, '78) | 1.2.0 |
 | **Lowdown** | Bass amplifier: tube head, flip-top and drive voices, Clean Lows, DI blend, cabinets | 1.1.0 |
 | **Monkeystorm** | Op-amp distortion pedal | 1.1.0 |
 | **Chorus One** | BBD chorus / vibrato ensemble pedal | 1.1.0 |
 | **Eras Delay** | Stereo delay pedal: 12 delay machines and a looper | 1.1.0 |
 | **Heavenverb** | Stereo reverb pedal: 12 reverb machines | 1.1.0 |
 | **Ultralimit** | Mastering limiter: 5 modes, true peak, loudness meters, dither | 1.1.0 |
-| **Spectral Mender** | Spectral repair: captures a track and removes clicks, mouth noises, hum and anything you box in the spectrogram | 1.2.0 |
+| **Spectral Mender** | Spectral repair: captures a track and removes clicks, mouth noises, hum and anything you box in the spectrogram; finds guitar pops | 1.3.0 |
+| **intocomp** | Studio compressor with four models: Glow (tube optical leveler), Snap (FET limiter), Velvet (tube vocal), Halo (modern optical) | 1.0.0 |
+| **Sibil** | Vocal de-esser: turns down sharp S, SH, T and CH sounds | 1.0.0 |
+| **Quell** | Dynamic resonance suppressor: turns down harsh, ringing frequencies only while they stick out | 1.0.0 |
 | **Notewright** | Pitch and timing editor for single-voice recordings (vocals, bass, lead lines), note by note. *Preview* | 0.7.0 |
-| **AI tools** | Lets AI assistants (Claude Code and other MCP clients) work on the plug-ins | 1.1.0 |
+| **AI tools** | Lets AI assistants (Claude Code and other MCP clients) work on the plug-ins | 1.2.0 |
 
 User guides: [docs](docs/). Each release zip also contains its guide.
 

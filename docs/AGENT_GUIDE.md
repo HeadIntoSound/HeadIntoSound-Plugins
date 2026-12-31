@@ -8,6 +8,7 @@ same undo history as the plug-in's window.
 |---|---|
 | Spectral Mender (from 1.1.0) | Everything: spectrogram, search, repairs by hand, measure, render, undo, parameters |
 | Notewright | Everything, through its own server (`nwagent`, see the Notewright agent guide) |
+| Last Tone (guitar rig) | Everything, with the tool `rig`: styles, the chain, word macros, single controls, sounds tried offline, input calibration, A/B, undo, saving; status with measurements against the style's targets and a hint; presets, a look at the editor, offline processing |
 | Quell (resonance suppressor) | Status with what it cut (deepest and average cut, the frequencies it cut most, a hint), parameters, presets, a look at the editor, offline processing |
 | intocomp (compressor) | Status with gain reduction on the loud parts, average and maximum, the controls of the current model and a hint, parameters, presets, a look at the editor, offline processing |
 | Sibil (de-esser) | Status with what it caught (sibilants, reduction, where the Ss sit, a hint for the next move), parameters, presets, a look at the editor, offline processing |
@@ -108,7 +109,65 @@ Quell turns down harsh, ringing frequencies (nasal honk, boxy mids, piercing 2-5
 4. Read `status` again, tell the user what you changed, and suggest they compare with `listen` = Delta (only what is removed: it should sound like thin, harsh rings, not like the voice).
 
 Usual results: 0.3 to 1.5 dB on average over all frequencies, deepest cuts 4 to 12 dB. Much more makes a voice dull. A strong cut that sits at one frequency all the time is a fixed resonance: a static EQ cut may sound better there.
-Try settings offline first: `process {"product": "Quell", "preset": "Vocal Smooth", "file": "C:/vocal.wav", "set": {"depth": 4}}`.
+Bands (Quell 1.1.0 and later): six sensitivity bands, `b1_` to `b6_` with `on`, `shape` (0 Bell, 1 Low Shelf, 2 High Shelf), `freq`, `amount` (-12 to +12 dB) and `width` (octaves). At 0 dB a band changes nothing. + makes Quell work harder in that region (it cuts sooner and deeper), - eases off, and -12 leaves the region alone. Use one to aim at a problem the user names ("harsh around 3k": `b4_freq` 3000, `b4_amount` 4), or to protect the body of a sound (a low shelf at -6 under 150 Hz). `status` lists the `active_bands`. `solo` (1 to 6) plays only what that band's region loses, so the user can hear it. Set it back to 0 afterwards. `stereo` is 0 Stereo, 1 Mid Only, 2 Side Only or 3 Mid/Side (harsh sides of a mix: Side Only). `range` caps the deepest cut.
+Presets cover vocals, guitar and bass, keys and synths, strings and brass, drums, buses and master, and utility jobs (`presets` lists them).
+
+Try settings offline first: `process {"product": "Quell", "preset": "Vocal Smooth", "file": "C:/vocal.wav", "set": {"depth": 4, "b4_freq": 3000, "b4_amount": 4}}`.
+
+## Last Tone (guitar rig)
+
+Last Tone is a whole rig in one plug-in. The places, in signal order: `input` (guitar match), `gate`, `comp`, `filter`,
+`drive_a`, `drive_b`, `amp`, `cab`, `eq`, `match` (match EQ), `mod`, `delay`, `reverb`. The modulation can also stand before the amp.
+Each place holds one module, and the tool `rig` changes all of it. One `rig` call is one undo step, and nothing changes if any part of it is wrong.
+
+Work like a guitar tech:
+
+1. `status`: the style, what plays (`chain`), what is `off`, the macros that are not at 0, the input level, and a hint.
+2. Once per guitar: `rig {"guitar": "Single coil bridge"}`, then `rig {"calibrate": true}` while the player plays hard
+   for 5 seconds. Every drive and amp reacts to the input level, so do this before judging any sound.
+3. Find a style: `rig {"list": "styles", "search": "warm blues"}` (all words must fit the name, description or tags),
+   then `rig {"style": "Texas Shuffle"}`.
+4. Let the player play, then read `status`. `measurements` has loudness, distortion, brightness and more. Where the style
+   has a target, `style_wants` gives the range and `verdict` says how far off it is.
+5. Turn the player's words into macros: `rig {"macros": {"warmth": 20, "bite": -10}}`. Move 10 to 20 at a time.
+6. Read `status` again, say what you changed, and let the player judge.
+
+| Macro | -100 | +100 |
+|---|---|---|
+| `gain` | cleaner | dirtier (the loudness stays about the same) |
+| `tightness` | loose | tight |
+| `bite` | smooth | biting |
+| `warmth` | cold | warm |
+| `body` | thin | full |
+| `sparkle` | dark | sparkling |
+| `feel` | stiff | saggy |
+| `vintage_modern` | vintage | modern |
+| `size` | small | huge |
+| `space` | dry | wet (needs a delay or reverb that is on) |
+| `wobble` | still | swirling (needs a modulation that is on) |
+| `level` | quieter | louder |
+
+When macros are not enough, change the chain: `rig {"list": "modules", "search": "fuzz"}`, then
+`rig {"chain": {"drive_a": "fuzz_silicon", "reverb": false}}`. For a single control, `rig {"describe": "fuzz_silicon"}`
+lists its parameters with range and meaning, and `rig {"set": {"fuzz_silicon_drive": 60}}` sets one. Where a macro moves
+a control, the reply shows both: `set` is the knob, `plays` is what is heard.
+
+Compare before you change anything: `rig {"try": [{}, {"macros": {"warmth": 40}}, {"style": "Dripping Surf"}]}` plays up to
+8 sounds offline on the last seconds of playing and measures each one. `{}` is the sound as it is now. The player hears no change.
+`"di"` takes a dry recording instead, and `"write": true` also writes WAV files for the player to compare.
+
+"Make it sound like this recording": `rig {"match": "C:/refs/solo.wav", "sound": "crunch", "isolated": true}`. It fits a
+style, the macros and the match EQ to the player's own playing (the last 30 s, or `"di"`), loads the result as one undo
+step, and gives the distance before and after (0 = the same tone balance and distortion, about 1 = clearly different).
+It takes up to a minute or two. Give `sound` (`clean`, `crunch`, `high_gain`) when you know it: the guess from a recording
+is often wrong. `isolated` = the reference is a guitar alone; without it a full mix is assumed and its lows, cymbals and voice
+count less. `"load": false` returns the style without changing anything. It matches the tone, not the part, the playing or
+the room: then fine-tune with the macros by ear.
+
+More: `ab` (`a`, `b` or `copy`; compared at the same loudness), `undo`, `redo`, `tuner`, `save {"name": ..., "category": ...}`.
+Use `rig {"set": ...}` rather than `params {"set": ...}`: only `rig` calls can be taken back with one `undo`.
+Without a DAW: `process {"product": "Last Tone", "preset": "Texas Shuffle", "file": "C:/di.wav"}`. `plugin_report` in the reply
+has the same measurements as `status`.
 
 ## Good to know
 

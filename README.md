@@ -1,6 +1,6 @@
 # HeadIntoSound Plug-ins
 
-Free audio plug-ins for Windows: guitar and bass amps, pedals, a vocal chain (compressor, de-esser, resonance suppressor), a mastering limiter and two editing tools.
+Free audio plug-ins for Windows: a whole guitar rig shaped by AI assistants, guitar and bass amps, pedals, a vocal chain (compressor, de-esser, resonance suppressor), a mastering limiter and two editing tools.
 Each one is a VST3 plug-in plus a standalone app. This repository holds the releases and the user guides; the source is not public.
 
 **Download:** [Releases](../../releases). Each plug-in has its own release; pick the newest of each.
@@ -21,9 +21,10 @@ Each one is a VST3 plug-in plus a standalone app. This repository holds the rele
 | **Spectral Mender** | Spectral repair: captures a track and removes clicks, mouth noises, hum and anything you box in the spectrogram; finds guitar pops | 1.3.0 |
 | **intocomp** | Studio compressor with four models: Glow (tube optical leveler), Snap (FET limiter), Velvet (tube vocal), Halo (modern optical) | 1.0.0 |
 | **Sibil** | Vocal de-esser: turns down sharp S, SH, T and CH sounds | 1.0.0 |
-| **Quell** | Dynamic resonance suppressor: turns down harsh, ringing frequencies only while they stick out | 1.0.0 |
+| **Quell** | Dynamic resonance suppressor: turns down harsh, ringing frequencies only while they stick out; six sensitivity bands, mid/side, presets for every kind of track | 1.1.0 |
+| **Last Tone** | A whole guitar rig an AI assistant shapes from words: "sound like 90s grunge", "warmer", "tighter low end". Guitar setting, 19 pedals, 9 amps, cabinets with mics and room, 18 effects, 107 styles, match to a reference recording | 1.0.0 |
 | **Notewright** | Pitch and timing editor for single-voice recordings (vocals, bass, lead lines), note by note. *Preview* | 0.7.0 |
-| **AI tools** | Lets AI assistants (Claude Code and other MCP clients) work on the plug-ins | 1.2.0 |
+| **AI tools** | Lets AI assistants (Claude Code and other MCP clients) work on the plug-ins | 1.3.0 |
 
 User guides: [docs](docs/). Each release zip also contains its guide.
 

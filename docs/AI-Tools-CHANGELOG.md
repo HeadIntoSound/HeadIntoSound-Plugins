@@ -1,5 +1,14 @@
 # hisagent changelog
 
+## 1.3.0 (2026-12-30)
+
+- Knows Last Tone, the whole guitar rig: its status (style, chain, macros, measurements against the style's targets, a hint), presets and `process`.
+- New tool `rig` for Last Tone: load a style, change the chain, move the word macros, set single controls, try several sounds offline on what was just played, calibrate the input, match a reference recording, A/B, undo, save.
+
+## 1.2.1 (2026-12-23)
+
+- Knows Quell 1.1.0: its sensitivity bands, band solo, the Mid/Side modes, range and the new presets.
+
 ## 1.2.0 (2026-12-22)
 
 - Works with the new vocal plug-ins: intocomp (compressor), Sibil (de-esser) and Quell (resonance suppressor). Each one's status says what it did since the last status (gain reduction, Ss caught, frequencies cut) with a hint for the next move.

@@ -15,5 +15,6 @@
 | intocomp | [guide](Intocomp.md) | [changelog](Intocomp-CHANGELOG.md) |
 | Sibil | [guide](Sibil.md) | [changelog](Sibil-CHANGELOG.md) |
 | Quell | [guide](Quell.md) | [changelog](Quell-CHANGELOG.md) |
+| Last Tone | [guide](LastTone.md) | [changelog](LastTone-CHANGELOG.md) |
 | Notewright (preview) | [guide](Notewright.md) | [changelog](Notewright-CHANGELOG.md) |
 | AI tools | [agents](AGENT_GUIDE.md), [Notewright for agents](NOTEWRIGHT_AGENT_GUIDE.md) | [changelog](AI-Tools-CHANGELOG.md) |

@@ -22,9 +22,9 @@ Each one is a VST3 plug-in plus a standalone app. This repository holds the rele
 | **intocomp** | Studio compressor with four models: Glow (tube optical leveler), Snap (FET limiter), Velvet (tube vocal), Halo (modern optical) | 1.0.0 |
 | **Sibil** | Vocal de-esser: turns down sharp S, SH, T and CH sounds | 1.0.0 |
 | **Quell** | Dynamic resonance suppressor: turns down harsh, ringing frequencies only while they stick out; six sensitivity bands, mid/side, presets for every kind of track | 1.1.0 |
-| **Last Tone** | A whole guitar rig an AI assistant shapes from words: "sound like 90s grunge", "warmer", "tighter low end". Guitar setting, 19 pedals, 9 amps, cabinets with mics and room, 18 effects, 107 styles, match to a reference recording | 1.0.0 |
+| **Last Tone** | A whole guitar rig an AI assistant shapes from words: "sound like 90s grunge", "warmer", "tighter low end". Guitar setting, 19 pedals, 9 amps, cabinets with mics and room, 18 effects, 107 styles, match to a reference recording or a song from your DAW, compare four sounds, learn your guitar, your own impulse responses | 1.1.0 |
 | **Notewright** | Pitch and timing editor for single-voice recordings (vocals, bass, lead lines), note by note. *Preview* | 0.7.0 |
-| **AI tools** | Lets AI assistants (Claude Code and other MCP clients) work on the plug-ins | 1.3.0 |
+| **AI tools** | Lets AI assistants (Claude Code and other MCP clients) work on the plug-ins | 1.4.0 |
 
 User guides: [docs](docs/). Each release zip also contains its guide.
 

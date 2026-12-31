@@ -125,12 +125,19 @@ Work like a guitar tech:
 1. `status`: the style, what plays (`chain`), what is `off`, the macros that are not at 0, the input level, and a hint.
 2. Once per guitar: `rig {"guitar": "Single coil bridge"}`, then `rig {"calibrate": true}` while the player plays hard
    for 5 seconds. Every drive and amp reacts to the input level, so do this before judging any sound.
-3. Find a style: `rig {"list": "styles", "search": "warm blues"}` (all words must fit the name, description or tags),
+3. When the player names a song or an artist, ask for a recording first (the song, or the guitar part) and use `match`
+   (below). Your memory of how a record sounds is often wrong, and the styles are kinds of sound, not songs. Without a
+   recording, ask one question about it (clean or distorted? bright or dark?) before you pick a style, and say it is a guess.
+   Find a style: `rig {"list": "styles", "search": "warm blues"}` (all words must fit the name, description or tags),
    then `rig {"style": "Texas Shuffle"}`.
 4. Let the player play, then read `status`. `measurements` has loudness, distortion, brightness and more. Where the style
    has a target, `style_wants` gives the range and `verdict` says how far off it is.
-5. Turn the player's words into macros: `rig {"macros": {"warmth": 20, "bite": -10}}`. Move 10 to 20 at a time.
-6. Read `status` again, say what you changed, and let the player judge.
+5. Turn the player's words into macros: `rig {"macros": {"warmth": 20, "bite": -10}}`. Move 10 to 20 at a time, and
+   when the player says you went too far, go back half the step, not past the start: brightness swings easily from
+   harsh to muffled.
+6. Read `status` again, say what you changed, and let the player judge. If `status` has `safety_stage`, the output is too
+   loud and the safety stage is cutting the peaks: that sounds harsh and "digital", and it is not the tone. Lower `level`
+   (or the style's output) until it is gone before you judge anything else; keep peaks around -6 dBFS.
 
 | Macro | -100 | +100 |
 |---|---|---|
@@ -163,6 +170,23 @@ It takes up to a minute or two. Give `sound` (`clean`, `crunch`, `high_gain`) wh
 is often wrong. `isolated` = the reference is a guitar alone; without it a full mix is assumed and its lows, cymbals and voice
 count less. `"load": false` returns the style without changing anything. It matches the tone, not the part, the playing or
 the room: then fine-tune with the macros by ear.
+
+The song from the DAW: when the player has the record on another track, they send it to Last Tone's sidechain input.
+`rig {"learn_reference": true, "seconds": 30}` listens to it while it plays; then `rig {"match": "sidechain", "sound": "clean"}`.
+`"learn_reference": "stop"` ends listening early, `"forget"` drops it.
+
+Let the player choose by ear: `rig {"audition": [{...}, {...}, {...}]}` holds up to 4 sounds (each like a `try` sound).
+The player switches between them while playing, at the same loudness, with the A/B/C/D buttons in the window or the
+keys 1-4. 0 is the sound from before. `rig {"hear": 2}` switches for them. When they choose,
+`rig {"pick": 2, "because": "rounder, less fizz"}` keeps it. The words are saved with their profile, so say what they said.
+`"pick": 0` keeps none. Prefer an audition to describing a change in words: the player hears the difference.
+
+Their own guitar: `rig {"learn_guitar": true}` asks them, step by step in the window, to play open strings, then chords,
+then hard. It measures their pickup, and the guitar match then works from that. It also sets the input level.
+Then `"next"`, `"stop"`, `"use"`, `"ignore"`, `"forget"`. Do it once per guitar and pickup, before matching.
+
+A cabinet recording: `rig {"impulse": "C:/IRs/2x12.wav"}` loads an impulse response into the cab, and `"none"` removes it.
+`cab_ir_blend` mixes it with the modelled cab (100 = the file only). `rig {"list": "choices"}` lists the choice values.
 
 More: `ab` (`a`, `b` or `copy`; compared at the same loudness), `undo`, `redo`, `tuner`, `save {"name": ..., "category": ...}`.
 Use `rig {"set": ...}` rather than `params {"set": ...}`: only `rig` calls can be taken back with one `undo`.

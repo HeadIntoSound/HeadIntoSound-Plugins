@@ -1,5 +1,10 @@
 # hisagent changelog
 
+## 1.4.0 (2026-12-31)
+
+- Knows Last Tone 1.1.0. `rig` can now compare up to four sounds while the player plays (`audition`, `hear`, `pick` with `because`), learn a song from the sidechain and match against it (`learn_reference`, `match: "sidechain"`), learn the player's guitar (`learn_guitar`), load an impulse response into the cabinet (`impulse`), and list what the player picked before (`list: "choices"`).
+- Last Tone's status names one word slider to move next and by how much, and says how sure a match is.
+
 ## 1.3.0 (2026-12-30)
 
 - Knows Last Tone, the whole guitar rig: its status (style, chain, macros, measurements against the style's targets, a hint), presets and `process`.
